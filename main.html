@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Invitation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #d63447;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .gif-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .gif-container img {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+
+        button {
+            font-size: 1.5rem;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        #yesBtn {}
+
+        #yesBtn:hover {}
+
+        #noBtn {}
+
+        #noBtn:hover {}
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .gif-container img {
+                max-width: 300px;
+            }
+
+            button {
+                font-size: 1.2rem;
+                padding: 15px 30px;
+            }
+
+            .button-container {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Will you be my valentine?</h1>
+
+    <div class="gif-container">
+        <!-- Replace the src URL with your Tenor GIF link -->
+        <img src="https://media.tenor.com/07oyG_DHsmEAAAAi/snoopy-peep.gif" alt="Valentine GIF" id="gifImage">
+    </div>
+
+    <div class="button-container">
+        <button id="yesBtn">YES</button>
+        <button id="noBtn">NO</button>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        let noClickCount = 0;
+        let yesScale = 1;
+
+        const noTexts = [
+            "sure na ba yan",
+            "wehh",
+            "luh",
+            "so ano di mo naq mahal ganon",
+            "LUH??",
+            "hoy haha",
+            "ako parin ba",
+            "iiyak ako sige",
+            "dali na",
+            "MAHALLLL",
+            "pretty please mi amore",
+            "ah makulet ka sige"
+            "ok"
+        ];
+
+        yesBtn.addEventListener('click', function () {
+            // Redirect to success page
+            window.location.href = 'success.html';
+        });
+
+        noBtn.addEventListener('click', function () {
+            noClickCount++;
+
+            // Enlarge YES button
+            yesScale += 0.2;
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // Change NO button text
+            if (noClickCount <= noTexts.length) {
+                noBtn.textContent = noTexts[noClickCount - 1];
+            }
+
+            // Hide NO button after the last text ("ah makulet ka sige")
+            if (noClickCount >= noTexts.length) {
+                noBtn.style.display = 'none';
+            }
+
+            // Optional: Make NO button smaller or harder to click after many attempts
+            if (noClickCount > 5) {
+                noBtn.style.transform = `scale(${1 - (noClickCount - 5) * 0.1})`;
+            }
+        });
+    </script>
+</body>
+
+</html>
