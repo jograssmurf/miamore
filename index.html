@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -61,13 +60,21 @@
             cursor: pointer;
         }
 
-        #yesBtn {}
+        #yesBtn {
+            
+        }
 
-        #yesBtn:hover {}
+        #yesBtn:hover {
+            
+        }
 
-        #noBtn {}
+        #noBtn {
+            
+        }
 
-        #noBtn:hover {}
+        #noBtn:hover {
+            
+        }
 
         @media (max-width: 768px) {
             h1 {
@@ -89,12 +96,10 @@
         }
     </style>
 </head>
-
 <body>
     <h1>Will you be my valentine?</h1>
 
     <div class="gif-container">
-        <!-- Replace the src URL with your Tenor GIF link -->
         <img src="https://media.tenor.com/07oyG_DHsmEAAAAi/snoopy-peep.gif" alt="Valentine GIF" id="gifImage">
     </div>
 
@@ -122,37 +127,30 @@
             "MAHALLLL",
             "pretty please mi amore",
             "ah makulet ka sige"
-            "ok"
         ];
 
-        yesBtn.addEventListener('click', function () {
-            // Redirect to success page
-            window.location.href = 'success.html';
+        yesBtn.addEventListener('click', function() {
+            window.location.href = './success.html';
         });
 
-        noBtn.addEventListener('click', function () {
+        noBtn.addEventListener('click', function() {
             noClickCount++;
-
-            // Enlarge YES button
+            
             yesScale += 0.2;
             yesBtn.style.transform = `scale(${yesScale})`;
-
-            // Change NO button text
+            
             if (noClickCount <= noTexts.length) {
                 noBtn.textContent = noTexts[noClickCount - 1];
             }
-
-            // Hide NO button after the last text ("ah makulet ka sige")
+            
             if (noClickCount >= noTexts.length) {
                 noBtn.style.display = 'none';
             }
-
-            // Optional: Make NO button smaller or harder to click after many attempts
+            
             if (noClickCount > 5) {
                 noBtn.style.transform = `scale(${1 - (noClickCount - 5) * 0.1})`;
             }
         });
     </script>
 </body>
-
 </html>
